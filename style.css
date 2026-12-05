@@ -285,10 +285,12 @@ body {
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1.15fr) minmax(0, .85fr);
-    padding: 0 12px 12px;
-    gap: 12px;
+    grid-template-rows: minmax(0, 1.35fr) minmax(0, .65fr);
+    padding: 0 10px 10px;
+    gap: 10px;
   }
+  .composer textarea { min-height: 54px; max-height: 120px; font-size: 14px; }
+  .btn-wide { min-width: 88px; height: 36px; font-size: 13px; }
   .top { padding: 14px 14px 10px; }
   .top h1 { font-size: 19px; }
   .logo { width: 44px; height: 44px; font-size: 22px; border-radius: 13px; }
@@ -299,3 +301,10 @@ body {
   .bubble { max-width: 88%; font-size: 13px; }
   .foot { padding: 0 14px 12px; }
 }
+
+/* 手機版：全螢幕對話 */
+@media (max-width: 900px) {
+  .layout.focus { grid-template-rows: minmax(0, 1fr); }
+  .layout.focus .trace-panel { display: none; }
+}
+.panel-head .btn-wide { display: inline-flex; align-items: center; justify-content: center; }

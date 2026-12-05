@@ -155,20 +155,44 @@ $('#btnReset').addEventListener('click', () => {
 });
 
 const btnWide = $('#btnWide');
+const isNarrow = () => window.innerWidth <= 900;
+
+function syncWideLabel() {
+  const l = document.querySelector('.layout');
+  if (isNarrow()) {
+    const on = l.classList.contains('focus');
+    btnWide.textContent = on ? '⤡ 還原' : '⤢ 全螢幕';
+    btnWide.title = on ? '還原（顯示思考軌跡）' : '全螢幕對話';
+  } else {
+    const on = l.classList.contains('wide');
+    btnWide.textContent = on ? '⤡ 還原' : '⤢ 放大';
+    btnWide.title = on ? '還原對話框' : '放大對話框';
+  }
+}
+
 if (btnWide) {
   btnWide.addEventListener('click', () => {
     const l = document.querySelector('.layout');
-    l.classList.toggle('wide');
-    btnWide.textContent = l.classList.contains('wide') ? '⤡ 還原' : '⤢ 放大';
-    btnWide.title = l.classList.contains('wide') ? '還原對話框' : '放大對話框';
-    try { localStorage.setItem('xiaoye.agent.wide', l.classList.contains('wide') ? '1' : '0'); } catch (e) {}
-  });
-  try {
-    if (localStorage.getItem('xiaoye.agent.wide') === '1') {
-      document.querySelector('.layout').classList.add('wide');
-      btnWide.textContent = '⤡ 還原';
+    if (isNarrow()) {
+      l.classList.toggle('focus');
+      try { localStorage.setItem('xiaoye.agent.focus', l.classList.contains('focus') ? '1' : '0'); } catch (e) {}
+    } else {
+      l.classList.toggle('wide');
+      try { localStorage.setItem('xiaoye.agent.wide', l.classList.contains('wide') ? '1' : '0'); } catch (e) {}
     }
+    syncWideLabel();
+  });
+
+  try {
+    const l = document.querySelector('.layout');
+    if (isNarrow() && localStorage.getItem('xiaoye.agent.focus') === '1') l.classList.add('focus');
+    if (!isNarrow() && localStorage.getItem('xiaoye.agent.wide') === '1') l.classList.add('wide');
+    // 換過裝置時不要把桌面/手機的狀態互相帶過去
+    if (isNarrow()) l.classList.remove('wide');
+    if (!isNarrow()) l.classList.remove('focus');
   } catch (e) {}
+  syncWideLabel();
+  window.addEventListener('resize', () => { syncWideLabel(); });
 }
 
 /* ---------- 開場 ---------- */

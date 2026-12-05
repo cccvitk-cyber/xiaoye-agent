@@ -292,10 +292,12 @@ body {
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1.15fr) minmax(0, .85fr);
-    padding: 0 12px 12px;
-    gap: 12px;
+    grid-template-rows: minmax(0, 1.35fr) minmax(0, .65fr);
+    padding: 0 10px 10px;
+    gap: 10px;
   }
+  .composer textarea { min-height: 54px; max-height: 120px; font-size: 14px; }
+  .btn-wide { min-width: 88px; height: 36px; font-size: 13px; }
   .top { padding: 14px 14px 10px; }
   .top h1 { font-size: 19px; }
   .logo { width: 44px; height: 44px; font-size: 22px; border-radius: 13px; }
@@ -307,6 +309,12 @@ body {
   .foot { padding: 0 14px 12px; }
 }
 
+/* 手機版：全螢幕對話 */
+@media (max-width: 900px) {
+  .layout.focus { grid-template-rows: minmax(0, 1fr); }
+  .layout.focus .trace-panel { display: none; }
+}
+.panel-head .btn-wide { display: inline-flex; align-items: center; justify-content: center; }
 </style>
 </head>
 <body>
@@ -1294,20 +1302,44 @@ $('#btnReset').addEventListener('click', () => {
 });
 
 const btnWide = $('#btnWide');
+const isNarrow = () => window.innerWidth <= 900;
+
+function syncWideLabel() {
+  const l = document.querySelector('.layout');
+  if (isNarrow()) {
+    const on = l.classList.contains('focus');
+    btnWide.textContent = on ? '⤡ 還原' : '⤢ 全螢幕';
+    btnWide.title = on ? '還原（顯示思考軌跡）' : '全螢幕對話';
+  } else {
+    const on = l.classList.contains('wide');
+    btnWide.textContent = on ? '⤡ 還原' : '⤢ 放大';
+    btnWide.title = on ? '還原對話框' : '放大對話框';
+  }
+}
+
 if (btnWide) {
   btnWide.addEventListener('click', () => {
     const l = document.querySelector('.layout');
-    l.classList.toggle('wide');
-    btnWide.textContent = l.classList.contains('wide') ? '⤡ 還原' : '⤢ 放大';
-    btnWide.title = l.classList.contains('wide') ? '還原對話框' : '放大對話框';
-    try { localStorage.setItem('xiaoye.agent.wide', l.classList.contains('wide') ? '1' : '0'); } catch (e) {}
-  });
-  try {
-    if (localStorage.getItem('xiaoye.agent.wide') === '1') {
-      document.querySelector('.layout').classList.add('wide');
-      btnWide.textContent = '⤡ 還原';
+    if (isNarrow()) {
+      l.classList.toggle('focus');
+      try { localStorage.setItem('xiaoye.agent.focus', l.classList.contains('focus') ? '1' : '0'); } catch (e) {}
+    } else {
+      l.classList.toggle('wide');
+      try { localStorage.setItem('xiaoye.agent.wide', l.classList.contains('wide') ? '1' : '0'); } catch (e) {}
     }
+    syncWideLabel();
+  });
+
+  try {
+    const l = document.querySelector('.layout');
+    if (isNarrow() && localStorage.getItem('xiaoye.agent.focus') === '1') l.classList.add('focus');
+    if (!isNarrow() && localStorage.getItem('xiaoye.agent.wide') === '1') l.classList.add('wide');
+    // 換過裝置時不要把桌面/手機的狀態互相帶過去
+    if (isNarrow()) l.classList.remove('wide');
+    if (!isNarrow()) l.classList.remove('focus');
   } catch (e) {}
+  syncWideLabel();
+  window.addEventListener('resize', () => { syncWideLabel(); });
 }
 
 /* ---------- 開場 ---------- */
