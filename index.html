@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小葉 Agent｜校園任務代理</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">🍃</div>
+    <div>
+      <h1>小葉 Agent</h1>
+      <p>會規劃、會用工具、會承認不知道的校園代理</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge" id="modeBadge">本地規劃引擎</span>
+    <button class="ghost" id="btnReset">重置</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- 左：對話 -->
+  <section class="panel chat-panel">
+    <div class="panel-head">
+      <h2>對話</h2>
+      <span class="hint">一句話丟給它，它會自己想辦法</span>
+    </div>
+    <div class="chat" id="chat"></div>
+
+    <div class="examples" id="examples">
+      <button class="chip" data-q="明天下午幫我找一間可以開班會的教室，要能坐 30 人以上，最好在工學院。">多條件查詢</button>
+      <button class="chip" data-q="A201 冷氣壞了，我下週二要在那裡考試，怎麼辦？">跨工具組合</button>
+      <button class="chip" data-q="明天下午我有空嗎？如果有的話幫我找一間 30 人以上的空教室開班會。">多步規劃</button>
+      <button class="chip" data-q="星期六下午有空教室嗎？">條件修正</button>
+      <button class="chip" data-q="幫我報修 B201 的網路，連不上。」">有副作用</button>
+      <button class="chip" data-q="上一個報修單現在怎樣了？">追蹤</button>
+      <button class="chip" data-q="幫我訂便當。">超出能力</button>
+    </div>
+
+    <form class="composer" id="composer">
+      <input id="q" type="text" autocomplete="off"
+             placeholder="試試：明天下午有空教室嗎？／A201 冷氣壞了／圖書館幾點開？">
+      <button class="send" type="submit" aria-label="送出">➤</button>
+    </form>
+  </section>
+
+  <!-- 右：思考軌跡 -->
+  <aside class="panel trace-panel">
+    <div class="panel-head">
+      <h2>思考軌跡</h2>
+      <span class="hint" id="stepCount">0 步</span>
+    </div>
+    <div class="trace" id="trace">
+      <div class="trace-empty">
+        <div class="empty-icon">🧠</div>
+        <p>這裡會顯示它每一步想了什麼、叫了哪個工具、看到什麼結果。</p>
+        <p class="small">Agent 不是黑盒子——它的判斷要看得到、可以被討論。</p>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="foot">
+  <span>2027 智創未來 · Agentic AI 創意設計競賽 · 智慧校園 Agent 組</span>
+  <span>小葉行動派 / 李紀賢 · 李珩愷</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="tools.js"></script>
+<script src="agent-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
