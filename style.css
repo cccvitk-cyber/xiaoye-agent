@@ -281,6 +281,18 @@ body {
   font-size: 11px;
 }
 
+/* 示範資料標籤：告訴評審資料邊界在哪 */
+.demo-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px dashed #3a5a7a;
+  color: #8fb0d0;
+  font-size: 10.5px;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  cursor: help;
+}
+
 /* ---------- 手機 ---------- */
 @media (max-width: 900px) {
   .layout {

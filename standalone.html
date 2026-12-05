@@ -288,6 +288,18 @@ body {
   font-size: 11px;
 }
 
+/* 示範資料標籤：告訴評審資料邊界在哪 */
+.demo-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px dashed #3a5a7a;
+  color: #8fb0d0;
+  font-size: 10.5px;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  cursor: help;
+}
+
 /* ---------- 手機 ---------- */
 @media (max-width: 900px) {
   .layout {
@@ -380,6 +392,7 @@ body {
 
 <footer class="foot">
   <span>2027 智創未來 · Agentic AI 創意設計競賽 · 智慧校園 Agent 組</span>
+  <span class="demo-tag" title="本頁所有教室、課表、設施時間皆為示範用模擬資料；正式版改接校務 API 即可，工具層與規劃器不需修改。">示範資料 · 正式版接校務 API</span>
   <span>小葉行動派 / 李紀賢 · 李珩愷</span>
 </footer>
 
