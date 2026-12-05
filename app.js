@@ -117,11 +117,25 @@ async function handle(text) {
 }
 
 /* ---------- 事件 ---------- */
+const autoGrow = () => {
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 168) + 'px';
+};
+input.addEventListener('input', autoGrow);
+input.addEventListener('keydown', (e) => {
+  // Enter 送出，Shift+Enter 換行
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    composer.requestSubmit ? composer.requestSubmit() : composer.dispatchEvent(new Event('submit'));
+  }
+});
+
 composer.addEventListener('submit', (e) => {
   e.preventDefault();
-  const v = input.value;
+  const v = input.value.trim();
   input.value = '';
-  handle(v);
+  autoGrow();
+  if (v) handle(v);
 });
 
 document.querySelectorAll('.chip').forEach((btn) => {
@@ -139,6 +153,23 @@ $('#btnReset').addEventListener('click', () => {
   if (typeof resetMemory === 'function') { resetMemory(); }
   greet();
 });
+
+const btnWide = $('#btnWide');
+if (btnWide) {
+  btnWide.addEventListener('click', () => {
+    const l = document.querySelector('.layout');
+    l.classList.toggle('wide');
+    btnWide.textContent = l.classList.contains('wide') ? '⤡' : '⤢';
+    btnWide.title = l.classList.contains('wide') ? '還原對話框' : '放大對話框';
+    try { localStorage.setItem('xiaoye.agent.wide', l.classList.contains('wide') ? '1' : '0'); } catch (e) {}
+  });
+  try {
+    if (localStorage.getItem('xiaoye.agent.wide') === '1') {
+      document.querySelector('.layout').classList.add('wide');
+      btnWide.textContent = '⤡';
+    }
+  } catch (e) {}
+}
 
 /* ---------- 開場 ---------- */
 function greet() {

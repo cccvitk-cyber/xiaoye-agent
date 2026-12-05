@@ -29,6 +29,7 @@
     <div class="panel-head">
       <h2>對話</h2>
       <span class="hint">一句話丟給它，它會自己想辦法</span>
+      <button class="btn-ghost btn-wide" id="btnWide" title="放大／還原對話框">⤢</button>
     </div>
     <div class="chat" id="chat"></div>
 
@@ -43,8 +44,8 @@
     </div>
 
     <form class="composer" id="composer">
-      <input id="q" type="text" autocomplete="off"
-             placeholder="試試：明天下午有空教室嗎？／A201 冷氣壞了／圖書館幾點開？">
+      <textarea id="q" rows="1" autocomplete="off"
+             placeholder="試試：明天下午有空教室嗎？／A201 冷氣壞了／圖書館幾點開？"></textarea>
       <button class="send" type="submit" aria-label="送出">➤</button>
     </form>
   </section>
