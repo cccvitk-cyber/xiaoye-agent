@@ -102,16 +102,21 @@ body {
 .btn-wide {
   margin-left: auto;
   align-self: center;
-  width: 30px; height: 30px;
-  border-radius: 9px;
+  min-width: 78px; height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
   border: 1px solid var(--line);
-  background: #0e1f34;
-  color: var(--muted);
-  font-size: 14px;
+  background: #12263d;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-family: inherit;
   cursor: pointer;
   line-height: 1;
+  white-space: nowrap;
+  transition: border-color .15s, background .15s;
 }
-.btn-wide:hover { color: var(--ink); border-color: #3d84c6; }
+.btn-wide:hover { border-color: #3d84c6; background: #17324f; }
+.btn-wide:active { transform: translateY(1px); }
 
 /* 放大模式：對話吃 2.1 份、軌跡縮到 1 份 */
 .layout.wide { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }

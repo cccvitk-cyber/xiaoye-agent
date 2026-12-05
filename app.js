@@ -159,14 +159,14 @@ if (btnWide) {
   btnWide.addEventListener('click', () => {
     const l = document.querySelector('.layout');
     l.classList.toggle('wide');
-    btnWide.textContent = l.classList.contains('wide') ? '⤡' : '⤢';
+    btnWide.textContent = l.classList.contains('wide') ? '⤡ 還原' : '⤢ 放大';
     btnWide.title = l.classList.contains('wide') ? '還原對話框' : '放大對話框';
     try { localStorage.setItem('xiaoye.agent.wide', l.classList.contains('wide') ? '1' : '0'); } catch (e) {}
   });
   try {
     if (localStorage.getItem('xiaoye.agent.wide') === '1') {
       document.querySelector('.layout').classList.add('wide');
-      btnWide.textContent = '⤡';
+      btnWide.textContent = '⤡ 還原';
     }
   } catch (e) {}
 }
